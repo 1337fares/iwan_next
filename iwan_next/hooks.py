@@ -279,3 +279,10 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+
+# Iwan Next Vue frontend routes
+website_route_rules = [
+    {"from_route": "/iwan-next", "to_route": "iwan_next"},
+    {"from_route": "/iwan-next/<path:app_path>", "to_route": "iwan_next"},
+]
