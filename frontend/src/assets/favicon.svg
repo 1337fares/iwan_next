@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title">
+  <title id="title">Iwan ERP</title>
+  
+<path fill="#153D44" d="
+ M100 8
+ C83 23 64 35 43 49
+ C24 62 12 83 12 108
+ V188 H54 V108
+ C54 91 62 78 76 68
+ L100 51 L124 68
+ C138 78 146 91 146 108
+ V188 H188 V108
+ C188 83 176 62 157 49
+ C136 35 117 23 100 8 Z"/>
+<path fill="#FFFFFF" d="
+ M100 43 L124 60
+ C143 73 154 88 154 108
+ V188 H138 V108
+ C138 94 132 84 120 76
+ L100 62 L80 76
+ C68 84 62 94 62 108
+ V188 H46 V108
+ C46 88 57 73 76 60 Z"/>
+<rect x="67" y="105" width="29" height="29" rx="6" fill="#4D7C82"/>
+<rect x="104" y="105" width="29" height="29" rx="6" fill="#D9C4A0"/>
+<rect x="67" y="142" width="29" height="29" rx="6" fill="#8FB5B0"/>
+<rect x="104" y="142" width="29" height="29" rx="6" fill="#2F646C"/>
+
+</svg>
