@@ -5,6 +5,12 @@ const router = createRouter({
   history: createWebHistory('/iwan-next/'),
   routes: [
     {
+      path: '/login',
+      name: 'login',
+      component: () => import('../pages/Login.vue'),
+      meta: { title: 'Login' },
+    },
+    {
       path: '/',
       component: MainLayout,
       children: [
@@ -12,31 +18,31 @@ const router = createRouter({
           path: '',
           name: 'dashboard',
           component: () => import('../pages/Dashboard.vue'),
-          meta: { title: 'الرئيسية' },
+          meta: { title: 'Dashboard' },
         },
         {
           path: 'purchases',
           name: 'purchases',
           component: () => import('../pages/Purchases.vue'),
-          meta: { title: 'المشتريات' },
+          meta: { title: 'Purchases' },
         },
         {
           path: 'inventory',
           name: 'inventory',
           component: () => import('../pages/Inventory.vue'),
-          meta: { title: 'المخزون' },
+          meta: { title: 'Inventory' },
         },
         {
           path: 'sales',
           name: 'sales',
           component: () => import('../pages/Sales.vue'),
-          meta: { title: 'المبيعات' },
+          meta: { title: 'Sales' },
         },
         {
           path: 'reports',
           name: 'reports',
           component: () => import('../pages/Reports.vue'),
-          meta: { title: 'التقارير' },
+          meta: { title: 'Reports' },
         },
       ],
     },

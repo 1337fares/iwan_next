@@ -1,1 +1,0 @@
-import{a as e,c as t,i as n,n as r}from"./index-DK5kjdwc.js";var i=r({},[[`render`,function(r,i){return t(),e(`section`,null,[...i[0]||=[n(`h1`,null,`التقارير`,-1),n(`p`,null,`تقارير النشاط والأداء.`,-1)]])}]]);export{i as default};

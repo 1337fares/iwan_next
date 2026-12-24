@@ -1,6 +1,10 @@
+<script setup lang="ts">
+import { __ } from '../utils/translation'
+</script>
+
 <template>
   <section>
-    <h1>التقارير</h1>
-    <p>تقارير النشاط والأداء.</p>
+    <h1>{{ __('Reports') }}</h1>
+    <p>{{ __('Business activity and performance reports.') }}</p>
   </section>
 </template>

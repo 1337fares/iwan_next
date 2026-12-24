@@ -1,30 +1,61 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import { __ } from '../utils/translation'
+
+import {
+  ArrowTrendingUpIcon,
+  ReceiptPercentIcon,
+  CubeIcon,
+  BanknotesIcon,
+  PlusIcon,
+  ChartBarIcon,
+} from '@heroicons/vue/24/outline'
 
 const statistics = [
   {
-    label: 'إجمالي المبيعات',
+    label: 'Total Sales',
     value: '—',
-    note: 'بيانات المبيعات',
-    icon: '↗',
+    note: 'Sales data',
+    icon: ArrowTrendingUpIcon,
   },
   {
-    label: 'إيصالات المشتريات',
+    label: 'Purchase Receipts',
     value: '—',
-    note: 'إجمالي الإيصالات',
-    icon: '▤',
+    note: 'Total receipts',
+    icon: ReceiptPercentIcon,
   },
   {
-    label: 'الأصناف في المخزون',
+    label: 'Inventory Items',
     value: '—',
-    note: 'عدد الأصناف',
-    icon: '▦',
+    note: 'Number of items',
+    icon: CubeIcon,
   },
   {
-    label: 'قيمة المخزون',
+    label: 'Inventory Value',
     value: '—',
-    note: 'القيمة الحالية',
-    icon: '◈',
+    note: 'Current value',
+    icon: BanknotesIcon,
+  },
+]
+
+const quickActions = [
+  {
+    title: 'Create New Purchase',
+    description: 'Add incoming goods to inventory',
+    route: '/purchases',
+    icon: PlusIcon,
+  },
+  {
+    title: 'View Inventory',
+    description: 'Track items and quantities',
+    route: '/inventory',
+    icon: CubeIcon,
+  },
+  {
+    title: 'Reports',
+    description: 'Monitor and analyze business performance',
+    route: '/reports',
+    icon: ChartBarIcon,
   },
 ]
 </script>
@@ -33,9 +64,15 @@ const statistics = [
   <div class="dashboard">
     <section class="dashboard-welcome">
       <div>
-        <div class="welcome-label">IWAN NEXT · نظام إدارة الأعمال</div>
-        <h1>مرحبًا بك في Iwan Next</h1>
-        <p>كل أعمالك ومخزونك في مكان واحد. تابع عملياتك اليومية بسهولة.</p>
+        <div class="welcome-label">
+          {{ __('IWAN NEXT · Business Management') }}
+        </div>
+
+        <h1>{{ __('Welcome to Iwan Next') }}</h1>
+
+        <p>
+          {{ __('All your business operations and inventory in one place. Manage your daily operations with ease.') }}
+        </p>
       </div>
 
       <div class="welcome-decoration"></div>
@@ -44,8 +81,8 @@ const statistics = [
     <section>
       <div class="section-heading">
         <div>
-          <h2>نظرة عامة</h2>
-          <p>ملخص مؤشرات الأعمال</p>
+          <h2>{{ __('Overview') }}</h2>
+          <p>{{ __('Business metrics summary') }}</p>
         </div>
       </div>
 
@@ -56,12 +93,19 @@ const statistics = [
           class="stat-card"
         >
           <div class="stat-card-top">
-            <span class="stat-label">{{ stat.label }}</span>
-            <div class="stat-icon">{{ stat.icon }}</div>
+            <span class="stat-label">{{ __(stat.label) }}</span>
+
+            <div class="stat-icon">
+              <component
+                :is="stat.icon"
+                class="dashboard-icon"
+                aria-hidden="true"
+              />
+            </div>
           </div>
 
           <div class="stat-value">{{ stat.value }}</div>
-          <div class="stat-note">{{ stat.note }}</div>
+          <div class="stat-note">{{ __(stat.note) }}</div>
         </article>
       </div>
     </section>
@@ -69,36 +113,41 @@ const statistics = [
     <section>
       <div class="section-heading">
         <div>
-          <h2>الوصول السريع</h2>
-          <p>انتقل مباشرة إلى العمليات الأساسية</p>
+          <h2>{{ __('Quick Access') }}</h2>
+          <p>{{ __('Go directly to essential operations') }}</p>
         </div>
       </div>
 
       <div class="quick-actions">
-        <RouterLink to="/purchases" class="quick-action">
-          <div class="quick-action-icon">＋</div>
-          <div>
-            <h3>تسجيل مشتريات جديدة</h3>
-            <p>إضافة البضاعة الواردة إلى المخزون</p>
+        <RouterLink
+          v-for="action in quickActions"
+          :key="action.route"
+          :to="action.route"
+          class="quick-action"
+        >
+          <div class="quick-action-icon">
+            <component
+              :is="action.icon"
+              class="dashboard-icon"
+              aria-hidden="true"
+            />
           </div>
-        </RouterLink>
 
-        <RouterLink to="/inventory" class="quick-action">
-          <div class="quick-action-icon">▦</div>
           <div>
-            <h3>عرض المخزون</h3>
-            <p>متابعة الأصناف والكميات</p>
-          </div>
-        </RouterLink>
-
-        <RouterLink to="/reports" class="quick-action">
-          <div class="quick-action-icon">▥</div>
-          <div>
-            <h3>التقارير</h3>
-            <p>متابعة وتحليل أداء الأعمال</p>
+            <h3>{{ __(action.title) }}</h3>
+            <p>{{ __(action.description) }}</p>
           </div>
         </RouterLink>
       </div>
     </section>
   </div>
 </template>
+
+<style scoped>
+.dashboard-icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+</style>

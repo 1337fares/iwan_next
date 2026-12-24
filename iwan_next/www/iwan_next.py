@@ -1,4 +1,5 @@
 import frappe
+from frappe.translate import get_messages_for_boot
 
 
 def get_context(context):
