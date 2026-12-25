@@ -1,0 +1,945 @@
+<script setup lang="ts">
+import { RouterLink } from 'vue-router'
+import { __ } from '../utils/translation'
+
+import {
+  ArrowTrendingUpIcon,
+  ReceiptPercentIcon,
+  CubeIcon,
+  BanknotesIcon,
+  PlusIcon,
+  ChartBarIcon,
+  ArrowUpRightIcon,
+  SparklesIcon,
+  Squares2X2Icon,
+} from '@heroicons/vue/24/outline'
+
+const statistics = [
+  {
+    label: 'Total Sales',
+    value: '—',
+    note: 'Sales data',
+    icon: ArrowTrendingUpIcon,
+    tone: 'teal',
+  },
+  {
+    label: 'Purchase Receipts',
+    value: '—',
+    note: 'Total receipts',
+    icon: ReceiptPercentIcon,
+    tone: 'sand',
+  },
+  {
+    label: 'Inventory Items',
+    value: '—',
+    note: 'Number of items',
+    icon: CubeIcon,
+    tone: 'sage',
+  },
+  {
+    label: 'Inventory Value',
+    value: '—',
+    note: 'Current value',
+    icon: BanknotesIcon,
+    tone: 'blue',
+  },
+]
+
+const quickActions = [
+  {
+    title: 'Create New Purchase',
+    description: 'Add incoming goods to inventory',
+    route: '/purchases',
+    icon: PlusIcon,
+    tone: 'purchase',
+  },
+  {
+    title: 'View Inventory',
+    description: 'Track items and quantities',
+    route: '/inventory',
+    icon: CubeIcon,
+    tone: 'inventory',
+  },
+  {
+    title: 'Reports',
+    description: 'Monitor and analyze business performance',
+    route: '/reports',
+    icon: ChartBarIcon,
+    tone: 'reports',
+  },
+]
+</script>
+
+<template>
+  <div class="dashboard">
+    <!-- Welcome -->
+    <section class="dashboard-hero">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <SparklesIcon class="hero-eyebrow-icon" aria-hidden="true" />
+          <span>{{ __('IWAN NEXT · Business Management') }}</span>
+        </div>
+
+        <h1>{{ __('Welcome to Iwan Next') }}</h1>
+
+        <p class="hero-description">
+          {{ __('All your business operations and inventory in one place. Manage your daily operations with ease.') }}
+        </p>
+
+        <div class="hero-bottom">
+          <div class="hero-indicator">
+            <span class="hero-indicator-dot"></span>
+            <span>{{ __('Your business workspace') }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit hero-orbit-one"></div>
+        <div class="hero-orbit hero-orbit-two"></div>
+        <div class="hero-orbit hero-orbit-three"></div>
+
+        <div class="hero-emblem">
+          <div class="hero-emblem-inner">
+            <Squares2X2Icon />
+          </div>
+        </div>
+
+        <div class="hero-floating hero-floating-top">
+          <ArrowTrendingUpIcon />
+        </div>
+
+        <div class="hero-floating hero-floating-bottom">
+          <CubeIcon />
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="dashboard-section overview-section">
+      <div class="section-heading">
+        <div class="section-heading-main">
+          <span class="section-kicker">{{ __('AT A GLANCE') }}</span>
+          <h2>{{ __('Overview') }}</h2>
+          <p>{{ __('Business metrics summary') }}</p>
+        </div>
+
+        <div class="section-decoration" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article
+          v-for="(stat, index) in statistics"
+          :key="stat.label"
+          class="stat-card"
+          :class="[`stat-${stat.tone}`, `stat-enter-${index + 1}`]"
+        >
+          <div class="stat-card-top">
+            <div class="stat-icon-wrap">
+              <component
+                :is="stat.icon"
+                class="stat-icon"
+                aria-hidden="true"
+              />
+            </div>
+
+            <span class="stat-index">
+              {{ String(index + 1).padStart(2, '0') }}
+            </span>
+          </div>
+
+          <div class="stat-information">
+            <span class="stat-label">{{ __(stat.label) }}</span>
+            <div class="stat-value">{{ stat.value }}</div>
+            <span class="stat-note">{{ __(stat.note) }}</span>
+          </div>
+
+          <div class="stat-card-accent" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Quick Access -->
+    <section class="dashboard-section quick-section">
+      <div class="section-heading">
+        <div class="section-heading-main">
+          <span class="section-kicker">{{ __('GET THINGS DONE') }}</span>
+          <h2>{{ __('Quick Access') }}</h2>
+          <p>{{ __('Go directly to essential operations') }}</p>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <RouterLink
+          v-for="(action, index) in quickActions"
+          :key="action.route"
+          :to="action.route"
+          class="quick-action"
+          :class="[`quick-${action.tone}`, `quick-enter-${index + 1}`]"
+        >
+          <div class="quick-action-icon">
+            <component
+              :is="action.icon"
+              class="quick-icon"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div class="quick-action-content">
+            <h3>{{ __(action.title) }}</h3>
+            <p>{{ __(action.description) }}</p>
+          </div>
+
+          <div class="quick-action-arrow" aria-hidden="true">
+            <ArrowUpRightIcon />
+          </div>
+        </RouterLink>
+      </div>
+    </section>
+
+    <!-- Closing visual -->
+    <footer class="dashboard-footer">
+      <div class="footer-mark">
+        <span class="footer-mark-dot"></span>
+        <span>IWAN NEXT</span>
+      </div>
+      <span class="footer-caption">
+        {{ __('Business management, made simpler.') }}
+      </span>
+    </footer>
+  </div>
+</template>
+
+<style scoped>
+.dashboard {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-bottom: 28px;
+}
+
+/* Hero */
+
+.dashboard-hero {
+  min-height: 245px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 36px 42px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(143, 181, 176, .22), transparent 28%),
+    linear-gradient(115deg, #153D44 0%, #1D4B50 58%, #315F61 100%);
+  color: white;
+  box-shadow: 0 12px 32px rgba(21, 61, 68, .12);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  animation: rise-in .65s ease both;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 17px;
+  color: #B9D2CC;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .7px;
+}
+
+.hero-eyebrow-icon {
+  width: 16px;
+  height: 16px;
+  color: #D9C4A0;
+}
+
+.dashboard-hero h1 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -.6px;
+}
+
+.hero-description {
+  max-width: 570px;
+  margin: 12px 0 0;
+  color: #D1DFDB;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-bottom {
+  margin-top: 25px;
+}
+
+.hero-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #D5E3DF;
+  font-size: 12px;
+}
+
+.hero-indicator-dot,
+.footer-mark-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #A8CBBE;
+}
+
+.hero-indicator-dot {
+  box-shadow: 0 0 0 4px rgba(168, 203, 190, .12);
+}
+
+/* Hero artwork */
+
+.hero-art {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 7%;
+  width: 300px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero-orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, .11);
+  border-radius: 50%;
+}
+
+.hero-orbit-one {
+  width: 245px;
+  height: 245px;
+}
+
+.hero-orbit-two {
+  width: 190px;
+  height: 190px;
+}
+
+.hero-orbit-three {
+  width: 135px;
+  height: 135px;
+  border-color: rgba(217, 196, 160, .28);
+}
+
+.hero-emblem {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 27px;
+  background: rgba(255, 255, 255, .09);
+  transform: rotate(-8deg);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .13);
+  backdrop-filter: blur(8px);
+}
+
+.hero-emblem-inner {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #D9C4A0;
+  color: #153D44;
+}
+
+.hero-emblem-inner svg {
+  width: 31px;
+  height: 31px;
+  stroke-width: 1.7;
+}
+
+.hero-floating {
+  position: absolute;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .13);
+  color: #E7F0ED;
+  backdrop-filter: blur(8px);
+}
+
+.hero-floating svg {
+  width: 21px;
+  height: 21px;
+}
+
+.hero-floating-top {
+  top: 43px;
+  inset-inline-end: 44px;
+  transform: rotate(8deg);
+}
+
+.hero-floating-bottom {
+  bottom: 37px;
+  inset-inline-start: 40px;
+  transform: rotate(-9deg);
+}
+
+/* Sections */
+
+.dashboard-section {
+  margin-top: 35px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 19px;
+}
+
+.section-heading-main {
+  position: relative;
+}
+
+.section-kicker {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--iwan-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--iwan-primary);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.section-heading p {
+  margin: 5px 0 0;
+  color: #89918F;
+  font-size: 13px;
+}
+
+.section-decoration {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 7px;
+}
+
+.section-decoration span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #C4D5D0;
+}
+
+.section-decoration span:first-child {
+  width: 19px;
+  border-radius: 5px;
+  background: var(--iwan-muted);
+}
+
+/* Statistics */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.stat-card {
+  min-height: 174px;
+  position: relative;
+  overflow: hidden;
+  padding: 21px 22px;
+  border: 1px solid var(--iwan-border);
+  border-radius: 15px;
+  background: #FFFFFF;
+  box-shadow: 0 3px 12px rgba(43, 48, 51, .025);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+  animation: rise-in .55s ease both;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #C8D9D4;
+  box-shadow: 0 13px 28px rgba(21, 61, 68, .09);
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-icon-wrap {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  transition: transform .25s ease;
+}
+
+.stat-card:hover .stat-icon-wrap {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.stat-icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+
+.stat-index {
+  color: #C3C9C5;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-information {
+  margin-top: 17px;
+}
+
+.stat-label {
+  display: block;
+  color: #737E7B;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stat-value {
+  margin-top: 3px;
+  color: var(--iwan-primary);
+  font-size: 29px;
+  line-height: 1.3;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-note {
+  display: block;
+  margin-top: 3px;
+  color: #A0A7A3;
+  font-size: 11px;
+}
+
+.stat-card-accent {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: 45px;
+  height: 3px;
+  border-radius: 5px 0 0 0;
+  transition: width .25s ease;
+}
+
+.stat-card:hover .stat-card-accent {
+  width: 75px;
+}
+
+.stat-teal .stat-icon-wrap {
+  background: #E8F0EE;
+  color: #315F61;
+}
+
+.stat-teal .stat-card-accent {
+  background: #4D7C82;
+}
+
+.stat-sand .stat-icon-wrap {
+  background: #F5EFE5;
+  color: #9A7B4E;
+}
+
+.stat-sand .stat-card-accent {
+  background: #D9C4A0;
+}
+
+.stat-sage .stat-icon-wrap {
+  background: #EAF2EE;
+  color: #648D7E;
+}
+
+.stat-sage .stat-card-accent {
+  background: #8FB5B0;
+}
+
+.stat-blue .stat-icon-wrap {
+  background: #EAF0F3;
+  color: #587E91;
+}
+
+.stat-blue .stat-card-accent {
+  background: #8BAAB8;
+}
+
+.stat-enter-2 {
+  animation-delay: .07s;
+}
+
+.stat-enter-3 {
+  animation-delay: .14s;
+}
+
+.stat-enter-4 {
+  animation-delay: .21s;
+}
+
+/* Quick actions */
+
+.quick-section {
+  margin-top: 38px;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.quick-action {
+  min-width: 0;
+  min-height: 104px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 19px;
+  border: 1px solid var(--iwan-border);
+  border-radius: 15px;
+  background: #FFFFFF;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgba(43, 48, 51, .025);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease,
+    background .25s ease;
+  animation: rise-in .55s ease both;
+}
+
+.quick-action:hover {
+  transform: translateY(-4px);
+  border-color: #B9CECA;
+  background: #FEFFFE;
+  box-shadow: 0 12px 25px rgba(21, 61, 68, .075);
+}
+
+.quick-action:focus-visible {
+  outline: 3px solid rgba(77, 124, 130, .35);
+  outline-offset: 3px;
+}
+
+.quick-action-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  transition: transform .25s ease;
+}
+
+.quick-action:hover .quick-action-icon {
+  transform: scale(1.07);
+}
+
+.quick-icon {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.8;
+}
+
+.quick-purchase .quick-action-icon {
+  background: #F4EFE5;
+  color: #9A7B4E;
+}
+
+.quick-inventory .quick-action-icon {
+  background: #E8F0EE;
+  color: #315F61;
+}
+
+.quick-reports .quick-action-icon {
+  background: #EAF0F3;
+  color: #587E91;
+}
+
+.quick-action-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.quick-action h3 {
+  margin: 0;
+  color: var(--iwan-primary);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.quick-action p {
+  margin: 5px 0 0;
+  color: #929A98;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.quick-action-arrow {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #F5F7F5;
+  color: #81928D;
+  transition:
+    transform .25s ease,
+    background .25s ease,
+    color .25s ease;
+}
+
+.quick-action-arrow svg {
+  width: 17px;
+  height: 17px;
+}
+
+.quick-action:hover .quick-action-arrow {
+  transform: translate(2px, -2px);
+  background: #E8F0EE;
+  color: var(--iwan-primary);
+}
+
+.quick-enter-2 {
+  animation-delay: .08s;
+}
+
+.quick-enter-3 {
+  animation-delay: .16s;
+}
+
+/* Footer */
+
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 42px;
+  padding: 17px 2px 0;
+  border-top: 1px solid var(--iwan-border);
+}
+
+.footer-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #71817C;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.footer-mark-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--iwan-muted);
+}
+
+.footer-caption {
+  color: #A1A8A4;
+  font-size: 11px;
+}
+
+/* Motion */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 1150px) {
+  .hero-art {
+    inset-inline-end: 2%;
+    opacity: .8;
+  }
+
+  .hero-content {
+    max-width: 62%;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-hero {
+    min-height: 225px;
+    padding: 27px 23px;
+    border-radius: 16px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .dashboard-hero h1 {
+    max-width: 75%;
+    font-size: 25px;
+  }
+
+  .hero-description {
+    max-width: 80%;
+    font-size: 12px;
+  }
+
+  .hero-art {
+    width: 150px;
+    inset-inline-end: -35px;
+    opacity: .35;
+  }
+
+  .hero-orbit-one {
+    width: 155px;
+    height: 155px;
+  }
+
+  .hero-orbit-two {
+    width: 115px;
+    height: 115px;
+  }
+
+  .hero-orbit-three {
+    width: 80px;
+    height: 80px;
+  }
+
+  .hero-emblem {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+  }
+
+  .hero-emblem-inner {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+  }
+
+  .hero-emblem-inner svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero-floating {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero-floating svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .dashboard-section {
+    margin-top: 29px;
+  }
+
+  .stats-grid {
+    gap: 11px;
+  }
+
+  .stat-card {
+    min-height: 155px;
+    padding: 15px;
+  }
+
+  .stat-icon-wrap {
+    width: 38px;
+    height: 38px;
+  }
+
+  .stat-value {
+    font-size: 25px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+  }
+
+  .quick-action {
+    min-height: 92px;
+    padding: 15px;
+  }
+
+  .dashboard-footer {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 380px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-hero h1 {
+    max-width: 100%;
+  }
+
+  .hero-description {
+    max-width: 100%;
+  }
+
+  .footer-caption {
+    font-size: 10px;
+  }
+}
+</style>

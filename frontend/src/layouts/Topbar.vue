@@ -2,9 +2,10 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import {
-  ChevronDownIcon,
-  ArrowRightOnRectangleIcon,
-} from '@heroicons/vue/24/outline'
+  ChevronDown,
+  LogOut,
+} from '@lucide/vue'
+
 import { useSession } from '../composables/useSession'
 import { useLogout } from '../composables/useLogout'
 import LanguageSwitcher from '../components/LanguageSwitcher.vue'
@@ -141,9 +142,11 @@ onBeforeUnmount(() => {
             {{ userInitial }}
           </div>
 
-          <ChevronDownIcon
+          <ChevronDown
             class="menu-chevron"
             :class="{ 'menu-chevron-open': isMenuOpen }"
+            :stroke-width="1.8"
+            aria-hidden="true"
           />
         </button>
 
@@ -173,7 +176,11 @@ onBeforeUnmount(() => {
               :disabled="isLoggingOut"
               @click="handleLogout"
             >
-              <ArrowRightOnRectangleIcon class="dropdown-icon" />
+              <LogOut
+                class="dropdown-icon"
+                :stroke-width="1.8"
+                aria-hidden="true"
+              />
 
               <span>
                 {{
@@ -419,6 +426,7 @@ onBeforeUnmount(() => {
   width: 19px;
   height: 19px;
   color: #899193;
+  flex-shrink: 0;
 }
 
 .logout-item:hover:not(:disabled) {

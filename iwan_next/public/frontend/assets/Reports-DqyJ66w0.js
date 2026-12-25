@@ -1,0 +1,1 @@
+import{D as e,I as t,R as n,c as r,v as i,w as a,x as o}from"./index-BbzT_mXe.js";var s=a({__name:`Reports`,setup(a){return(a,s)=>(e(),o(`section`,null,[i(`h1`,null,n(t(r)(`Reports`)),1),i(`p`,null,n(t(r)(`Business activity and performance reports.`)),1)]))}});export{s as default};

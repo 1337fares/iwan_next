@@ -1,0 +1,1 @@
+import{D as e,I as t,R as n,c as r,v as i,w as a,x as o}from"./index-BbzT_mXe.js";var s=a({__name:`Sales`,setup(a){return(a,s)=>(e(),o(`section`,null,[i(`h1`,null,n(t(r)(`Sales`)),1),i(`p`,null,n(t(r)(`Track sales transactions.`)),1)]))}});export{s as default};

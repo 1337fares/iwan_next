@@ -1,1 +1,0 @@
-import{C as e,_ as t,d as n,g as r,i,m as a,w as o}from"./index-a4Soh7DW.js";var s=r({__name:`Inventory`,setup(r){return(r,s)=>(t(),a(`section`,null,[n(`h1`,null,o(e(i)(`Inventory`)),1),n(`p`,null,o(e(i)(`Track items, quantities, and warehouses.`)),1)]))}});export{s as default};

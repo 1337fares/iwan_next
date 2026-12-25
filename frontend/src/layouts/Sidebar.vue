@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import {
+  House,
+  ShoppingCart,
+  Package,
+  Banknote,
+  ChartColumn,
+  ChevronRight,
+  ChevronLeft,
+} from '@lucide/vue'
+
 import logo from '../assets/images/logo.svg'
 import { __ } from '../utils/translation'
-
-import {
-  HomeIcon,
-  ShoppingCartIcon,
-  CubeIcon,
-  BanknotesIcon,
-  ChartBarIcon,
-  ChevronRightIcon,
-  ChevronLeftIcon,
-} from '@heroicons/vue/24/outline'
 
 defineProps<{
   collapsed: boolean
@@ -22,11 +22,11 @@ const emit = defineEmits<{
 }>()
 
 const navigation = [
-  { title: 'Home', icon: HomeIcon, route: '/' },
-  { title: 'Purchases', icon: ShoppingCartIcon, route: '/purchases' },
-  { title: 'Inventory', icon: CubeIcon, route: '/inventory' },
-  { title: 'Sales', icon: BanknotesIcon, route: '/sales' },
-  { title: 'Reports', icon: ChartBarIcon, route: '/reports' },
+  { title: 'Home', icon: House, route: '/' },
+  { title: 'Purchases', icon: ShoppingCart, route: '/purchases' },
+  { title: 'Inventory', icon: Package, route: '/inventory' },
+  { title: 'Sales', icon: Banknote, route: '/sales' },
+  { title: 'Reports', icon: ChartColumn, route: '/reports' },
 ]
 </script>
 
@@ -51,7 +51,7 @@ const navigation = [
         @click="emit('toggle')"
       >
         <component
-          :is="collapsed ? ChevronLeftIcon : ChevronRightIcon"
+          :is="collapsed ? ChevronLeft : ChevronRight"
           class="toggle-icon"
         />
       </button>
@@ -226,8 +226,8 @@ const navigation = [
 }
 
 .nav-icon {
-  width: 22px;
-  height: 22px;
+  width: 23px;
+  height: 23px;
   flex-shrink: 0;
   stroke-width: 1.8;
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { RouterView } from 'vue-router'
+import { isRTL } from '../composables/useLocale'
 import Sidebar from './Sidebar.vue'
 import Topbar from './Topbar.vue'
 
@@ -15,14 +16,18 @@ function toggleSidebar() {
   <div
     class="app-shell"
     :class="{ 'sidebar-is-collapsed': sidebarCollapsed }"
-    dir="rtl"
+    :dir="isRTL ? 'ltr' : 'rtl'"
   >
     <Sidebar
       :collapsed="sidebarCollapsed"
+      :dir="isRTL ? 'rtl' : 'ltr'"
       @toggle="toggleSidebar"
     />
 
-    <main class="main-content">
+    <main
+      class="main-content"
+      :dir="isRTL ? 'rtl' : 'ltr'"
+    >
       <Topbar />
 
       <div class="page-content">
